@@ -137,6 +137,34 @@ class AllPullRequests(unittest.TestCase):
         self.assertIn("#1", str(stop.exception))
 
 
+class Comment(unittest.TestCase):
+    def comment_after(self, old_sha, new_sha):
+        """Return the write calls made when the bot already commented on old_sha."""
+        comments, writes = [], []
+
+        def api(path, method="GET", body=None, raw=False):
+            if method != "GET":
+                writes.append(method)
+                comments[:] = [{"id": 1, "user": {"login": "github-actions[bot]"}, **body}]
+            elif "/comments" in path:
+                return list(comments)
+            elif "/files" in path:
+                return []
+            elif "/contents/" in path:
+                return ""
+            else:
+                return {"head": {"sha": sha}}
+
+        with mock.patch.object(check, "api", api):
+            for sha in (old_sha, new_sha):
+                check.run_pr(1)
+        return writes
+
+    def test_updates_only_after_a_push(self):
+        self.assertEqual(self.comment_after("a" * 40, "a" * 40), ["POST"])
+        self.assertEqual(self.comment_after("a" * 40, "b" * 40), ["POST", "PATCH"])
+
+
 class Audit(unittest.TestCase):
     def test_reports_only_unhealthy_entries(self):
         def health(url, *_):

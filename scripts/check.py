@@ -236,6 +236,8 @@ def run_pr(number):
     with open(README, encoding="utf-8") as file:
         base = file.read()
     comment = render(check_pr(pull, files, base, head, datetime.date.today()))
+    # Naming the commit makes the comment update after every push, so a pass is never out of date.
+    comment += f"\n\nChecked commit {pull['head']['sha'][:7]}."
     # shortcut: looks at the first 100 comments; the check comments first, so ours is among them.
     existing = next((c for c in api(f"/repos/{REPO}/issues/{number}/comments?per_page=100")
                      if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARKER)), None)
