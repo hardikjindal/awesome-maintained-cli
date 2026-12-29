@@ -96,7 +96,7 @@ def app_health(url, stable, today):
         status = link_status(url)
         if status == "dead":
             return ["The link does not work."], [], None
-        note = "Not a GitHub repository, so age, activity and licence need a check by a person."
+        note = "Not a GitHub repository, so age, activity and licence need a check by the maintainer."
         if status == "unknown":
             note = "The site did not answer the automatic check. " + note
         return [], [note], None
@@ -119,7 +119,7 @@ def app_health(url, stable, today):
     if not repo["license"]:
         problems.append("GitHub does not detect a licence. If there is one, reply with a link to it.")
     if stable:
-        notes.append("Marked as stable, so recent activity was not checked. A person will confirm.")
+        notes.append("Marked as stable, so recent activity was not checked. The maintainer will confirm.")
     else:
         commits = api(f"/repos/{repo['full_name']}/commits?per_page=1")
         last = datetime.date.fromisoformat(commits[0]["commit"]["committer"]["date"][:10])
@@ -212,13 +212,13 @@ def check_pr(pull, files, base, head, today):
 def render(result):
     rules = f"https://github.com/{REPO}/blob/main/contributing.md"
     if result is None:
-        return f"{MARKER}\nThank you. This does not add an app, so a person will review it within 7 days."
+        return f"{MARKER}\nThank you. This does not add an app, so it will be reviewed within 7 days."
     problems, notes, suggestion = result
     if problems:
-        text = "Thank you for the suggestion. Before a person reviews it, please look at this:\n\n"
+        text = "Thank you for the suggestion. Before it is reviewed, please look at this:\n\n"
         text += "\n".join(f"- {p}" for p in problems)
     else:
-        text = "Thank you. All automatic checks pass. A person will decide within 7 days."
+        text = "Thank you. All automatic checks pass. You will get a decision within 7 days."
     if suggestion:
         text += f"\n\n~~~~markdown\n{suggestion}\n~~~~"
     if notes:
