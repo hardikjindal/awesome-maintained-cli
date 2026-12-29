@@ -178,12 +178,12 @@ Every app here is active or finished, never abandoned. Each entry says when to p
 
 - [buku](https://github.com/jarun/buku) - Stores and searches bookmarks outside any browser. Pick it when you use several browsers.
 - [CookCLI](https://github.com/cooklang/cookcli) - Manages recipes and creates shopping lists from plain text files. Pick it when you want recipes that you can keep in Git.
+- [dnote](https://github.com/dnote/dnote) - Command line notebook that syncs between devices. Pick it when you want the same notes on every machine.
 - [JiraTUI](https://github.com/whyisdifficult/jiratui) - Searches, creates and updates Jira issues. Pick it when your team uses Jira and you would rather not open it.
 - [khal](https://github.com/pimutils/khal) - Calendar that works with CalDAV through vdirsyncer. Pick it when you want your synced calendar in the terminal.
 - [nb](https://github.com/xwmx/nb) - Plain text notes and bookmarks with linking, search and Git versioning. Pick it when you want your notes to be ordinary files.
 - [Timewarrior](https://github.com/GothenburgBitFactory/timewarrior) - Tracks time and creates reports. Pick it when you already use Taskwarrior.
 - [Watson](https://github.com/jmaupetit/Watson) - Tracks time by project and tag. Pick it when you want simple start and stop commands.
-* [dnote](https://github.com/dnote/dnote) – command line notebook that syncs
 
 ## Numbers and Weather
 
