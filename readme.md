@@ -183,6 +183,7 @@ Every app here is active or finished, never abandoned. Each entry says when to p
 - [nb](https://github.com/xwmx/nb) - Plain text notes and bookmarks with linking, search and Git versioning. Pick it when you want your notes to be ordinary files.
 - [Timewarrior](https://github.com/GothenburgBitFactory/timewarrior) - Tracks time and creates reports. Pick it when you already use Taskwarrior.
 - [Watson](https://github.com/jmaupetit/Watson) - Tracks time by project and tag. Pick it when you want simple start and stop commands.
+* [dnote](https://github.com/dnote/dnote) – command line notebook that syncs
 
 ## Numbers and Weather
 
