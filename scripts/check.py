@@ -1,4 +1,4 @@
-"""Check list entries. Usage: check.py pr NUMBER | check.py audit
+"""Check list entries. Usage: check.py prs | check.py audit
 
 Pull request content is only ever read as text through the API, never executed.
 """
@@ -224,7 +224,7 @@ def render(result):
     if notes:
         text += "\n\nNotes:\n\n" + "\n".join(f"- {n}" for n in notes)
     if problems:
-        text += f"\n\nThis comment updates when you edit the pull request. If the check is wrong, just say so. [Rules]({rules})"
+        text += f"\n\nThis comment updates within about an hour of a change. If the check is wrong, just say so. [Rules]({rules})"
     return f"{MARKER}\n{text}"
 
 
@@ -240,9 +240,23 @@ def run_pr(number):
     existing = next((c for c in api(f"/repos/{REPO}/issues/{number}/comments?per_page=100")
                      if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARKER)), None)
     if existing:
-        api(f"/repos/{REPO}/issues/comments/{existing['id']}", "PATCH", {"body": comment})
+        if existing["body"] != comment:
+            api(f"/repos/{REPO}/issues/comments/{existing['id']}", "PATCH", {"body": comment})
     else:
         api(f"/repos/{REPO}/issues/{number}/comments", "POST", {"body": comment})
+
+
+def run_prs():
+    """Check every open pull request. One failure must not stop the others."""
+    failed = []
+    # shortcut: about 7 requests each, and Actions allows 1,000 an hour; skip unchanged ones above 100 open.
+    for pull in api(f"/repos/{REPO}/pulls?state=open&per_page=100"):
+        try:
+            run_pr(pull["number"])
+        except Exception as error:
+            failed.append(f"#{pull['number']}: {error!r}")
+    if failed:
+        sys.exit("Could not check " + ", ".join(failed))
 
 
 def audit(text, today):
@@ -275,7 +289,7 @@ def run_audit():
 if __name__ == "__main__":
     if sys.argv[1:] == ["audit"]:
         run_audit()
-    elif len(sys.argv) == 3 and sys.argv[1] == "pr" and sys.argv[2].isdigit():
-        run_pr(sys.argv[2])
+    elif sys.argv[1:] == ["prs"]:
+        run_prs()
     else:
         sys.exit(__doc__)

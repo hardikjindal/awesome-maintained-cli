@@ -31,7 +31,7 @@ For a finished app, add `Stable.` at the end of the line.
 
 ## What happens next
 
-- An automatic check leaves one comment. It never closes a pull request.
+- Within about an hour, an automatic check leaves one comment. It never closes a pull request.
 - A person decides within 7 days, and always gives a reason.
 - If a fix is needed, you have 14 days. After that we close the pull request, and you are welcome to open it again.
 - If the app is too new or has too few stars, we tell you when to come back.

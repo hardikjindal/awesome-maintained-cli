@@ -121,6 +121,22 @@ class PullRequest(unittest.TestCase):
         self.assertEqual(run(body=filled)[0], [])
 
 
+class AllPullRequests(unittest.TestCase):
+    def test_one_failure_does_not_stop_the_rest(self):
+        seen = []
+
+        def run_pr(number):
+            seen.append(number)
+            if number == 1:
+                raise OSError("down")
+
+        with mock.patch.object(check, "api", lambda _: [{"number": 1}, {"number": 2}]), \
+                mock.patch.object(check, "run_pr", run_pr), self.assertRaises(SystemExit) as stop:
+            check.run_prs()
+        self.assertEqual(seen, [1, 2])
+        self.assertIn("#1", str(stop.exception))
+
+
 class Audit(unittest.TestCase):
     def test_reports_only_unhealthy_entries(self):
         def health(url, *_):
